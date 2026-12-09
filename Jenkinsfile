@@ -3,8 +3,8 @@ pipeline {
 
     environment {
         REGISTRY = "localhost:5000"
-        IMAGE_NAME = "supra-p"
-        DOCKER_BIN = "C:\\Program Files\\Docker\\Docker\\resources\\bin"
+        IMAGE_NAME = "supraja-p"
+        DOCKER_BIN = "C:\\Users\\supra\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker"
     }
 
     stages {
