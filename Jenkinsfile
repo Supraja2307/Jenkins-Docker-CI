@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         REGISTRY = "localhost:5000"
-        IMAGE_NAME = "suppi-p"
+        IMAGE_NAME = "sham-p"
     }
 
     stages {
