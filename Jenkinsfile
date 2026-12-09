@@ -3,8 +3,7 @@ pipeline {
 
     environment {
         REGISTRY = "localhost:5000"
-        IMAGE_NAME = "supraja-p"
-        DOCKER_BIN = "C:\\Users\\supra\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker"
+        IMAGE_NAME = "sup-p"
     }
 
     stages {
@@ -16,27 +15,20 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat '"C:\\Users\\supra\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" app.py'
+                bat 'C:\\Users\\supra\\AppData\\Local\\Programs\\Python\\Python313\\python.exe app.py'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                withEnv(["PATH+DOCKER=${DOCKER_BIN}"]) {
-                    bat 'docker --version'
-
-                    bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
-                }
+                bat "\"C:\\Users\\supra\AppData\\Local\Programs\\DockerDesktop\\resources\\bin\\docker.exe\" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                withEnv(["PATH+DOCKER=${DOCKER_BIN}"]) {
-                    bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-
-                    bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
-                }
+                bat "\"C:\\Users\\supra\AppData\\Local\Programs\\DockerDesktop\\resources\\bin\\docker.exe\" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                bat "\"C:\\Users\\supra\AppData\\Local\Programs\\DockerDesktop\\resources\\bin\\docker.exe\" push ${REGISTRY}/${IMAGE_NAME}:latest"
             }
         }
     }
